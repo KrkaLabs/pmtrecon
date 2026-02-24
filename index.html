@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>End of Day Payment Reconciliation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>End of Day Payment Reconciliation</h1>
+        <p>
+          Compare totals from your payment terminal and customer management software to
+          quickly identify mismatches.
+        </p>
+      </header>
+
+      <section class="card day-info">
+        <label for="recon-date">Reconciliation Date</label>
+        <input id="recon-date" type="date" />
+      </section>
+
+      <section class="card">
+        <h2>Payment Methods</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Payment Method</th>
+                <th>Terminal Total ($)</th>
+                <th>Software Total ($)</th>
+                <th>Difference ($)</th>
+              </tr>
+            </thead>
+            <tbody id="payment-rows"></tbody>
+            <tfoot>
+              <tr>
+                <th>Total</th>
+                <th id="terminal-total">0.00</th>
+                <th id="software-total">0.00</th>
+                <th id="difference-total">0.00</th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="card status" id="status-card">
+        <h2>Reconciliation Status</h2>
+        <p id="status-text">Enter payment totals to begin reconciliation.</p>
+        <ul id="issue-list"></ul>
+      </section>
+
+      <section class="actions">
+        <button id="save-btn" type="button">Save Day Closing</button>
+        <button id="clear-btn" type="button" class="secondary">Clear Form</button>
+      </section>
+
+      <section class="card">
+        <h2>Prior Closings (Management Review)</h2>
+        <p class="helper-text">
+          Saved closings are stored in this browser and can be loaded for review at any time.
+        </p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Terminal Total ($)</th>
+                <th>Software Total ($)</th>
+                <th>Difference ($)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-rows">
+              <tr>
+                <td colspan="6" class="empty-history">No closings saved yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
